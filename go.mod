@@ -9,7 +9,7 @@ require (
 	github.com/mcnijman/go-emailaddress v1.1.1
 	github.com/samber/lo v1.53.0
 	github.com/sashabaranov/go-openai v1.44.0
-	mvdan.cc/xurls/v2 v2.6.0
+	mvdan.cc/xurls/v2 v2.7.0
 	paepcke.de/dnscache v0.1.29
 )
 
