@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="160" viewBox="0 0 190 160" role="img" aria-label="Decision gopher weighing cancel against keep with a balance scale">
+  <defs>
+    <radialGradient id="tint" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="90" cy="82" r="76" fill="#0b1329"/>
+  <circle cx="90" cy="82" r="76" fill="url(#tint)"/>
+  <circle cx="90" cy="82" r="76" fill="none" stroke="#a78bfa" stroke-width="3"/>
+  <g stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 112 Q140 118 160 114" fill="none" stroke="#0e7490" stroke-width="12"/>
+    <path d="M118 112 Q140 118 160 114" fill="none" stroke="#5dc9e2" stroke-width="7"/>
+    <path d="M158 124 V62" stroke-width="3.5"/>
+    <path d="M138 64 H178" stroke-width="3.5"/>
+    <path d="M138 64 L132 82 M144 64 L150 82 M172 64 L166 80 M178 64 L184 80"/>
+    <path d="M128 82 Q141 95 154 82 Z" fill="#4ade80"/>
+    <path d="M162 80 Q175 91 188 80 Z" fill="#f87171"/>
+    <circle cx="158" cy="62" r="4" fill="#fbbf24"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="8" font-weight="800" text-anchor="middle">
+    <text x="141" y="108" fill="#4ade80">cancel</text>
+    <text x="175" y="101" fill="#f87171">keep</text>
+  </g>
+  <g stroke="#0e7490" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(10 0)">
+    <ellipse cx="62" cy="150" rx="13" ry="5" fill="#0e7490"/>
+    <ellipse cx="98" cy="150" rx="13" ry="5" fill="#0e7490"/>
+    <path d="M46 74 Q38 20 80 20 Q122 20 114 74 L120 128 Q120 148 100 148 H60 Q40 148 40 128 Z" fill="#5dc9e2"/>
+    <circle cx="48" cy="30" r="8" fill="#f9a8d4"/>
+    <circle cx="112" cy="30" r="8" fill="#f9a8d4"/>
+    <ellipse cx="80" cy="126" rx="25" ry="20" fill="#d4f4fb" stroke="none"/>
+    <ellipse cx="67" cy="62" rx="9.5" ry="13" fill="#ffffff">
+      <animate attributeName="ry" values="13;13;1.5;13" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="93" cy="62" rx="9.5" ry="13" fill="#ffffff">
+      <animate attributeName="ry" values="13;13;1.5;13" keyTimes="0;.9;.94;1" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="67.5" cy="67" r="3.2" fill="#1f2937" stroke="none">
+      <animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="92.5" cy="67" r="3.2" fill="#1f2937" stroke="none">
+      <animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.9;.94;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="80" cy="72" rx="5.5" ry="3.5" fill="#0e7490" stroke="none"/>
+    <path d="M74.5 77 H80 V91 H74.5 Z M80 77 H85.5 V91 H80 Z" fill="#ffffff"/>
+    <path d="M43 60 Q80 4 117 60" fill="none" stroke="#1d5bb5" stroke-width="5"/>
+    <rect x="36" y="49" width="13" height="21" rx="6" fill="#1d5bb5"/>
+    <rect x="111" y="49" width="13" height="21" rx="6" fill="#1d5bb5"/>
+  </g>
+</svg>

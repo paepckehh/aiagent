@@ -1,14 +1,21 @@
-PROJECT=$(shell basename $(CURDIR))
+.PHONY: all build test vet lint fmt run
 
-all:
-	make -C cmd/$(PROJECT) all
+all: build test vet
 
-deps: 
-	rm go.mod go.sum
-	go mod init paepcke.de/$(PROJECT)
-	go mod tidy -v	
+build:
+	CGO_ENABLED=0 go build ./...
 
-check: 
+test:
+	CGO_ENABLED=0 go test ./...
+
+vet:
+	CGO_ENABLED=0 go vet ./...
+
+lint: vet
+	CGO_ENABLED=0 staticcheck ./...
+
+fmt:
 	gofmt -w -s .
-	CGO_ENABLED=0 staticcheck
-	make -C cmd/$(PROJECT) check
+
+run:
+	CGO_ENABLED=0 go run ./cmd/aiagent < example-email1.txt

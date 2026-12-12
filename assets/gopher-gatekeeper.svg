@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="160" viewBox="0 0 190 160" role="img" aria-label="Gatekeeper gopher holding a shield with a green check">
+  <defs>
+    <radialGradient id="tint" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="90" cy="82" r="76" fill="#0b1329"/>
+  <circle cx="90" cy="82" r="76" fill="url(#tint)"/>
+  <circle cx="90" cy="82" r="76" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <g stroke-linejoin="round">
+    <path d="M112 106 Q120 108 129 95" fill="none" stroke="#0e7490" stroke-width="12" stroke-linecap="round"/>
+    <path d="M112 106 Q120 108 129 95" fill="none" stroke="#5dc9e2" stroke-width="7" stroke-linecap="round"/>
+    <path d="M37 74 L67 87 V112 Q67 132 37 141 Q7 132 7 112 V87 Z" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="2.5"/>
+    <path d="M22 108 L33 119 L51 96" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="#0e7490" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(10 0)">
+    <ellipse cx="62" cy="150" rx="13" ry="5" fill="#0e7490"/>
+    <ellipse cx="98" cy="150" rx="13" ry="5" fill="#0e7490"/>
+    <path d="M46 74 Q38 20 80 20 Q122 20 114 74 L120 128 Q120 148 100 148 H60 Q40 148 40 128 Z" fill="#5dc9e2"/>
+    <circle cx="48" cy="30" r="8" fill="#f9a8d4"/>
+    <circle cx="112" cy="30" r="8" fill="#f9a8d4"/>
+    <ellipse cx="80" cy="126" rx="25" ry="20" fill="#d4f4fb" stroke="none"/>
+    <ellipse cx="67" cy="62" rx="9.5" ry="13" fill="#ffffff">
+      <animate attributeName="ry" values="13;13;1.5;13" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="93" cy="62" rx="9.5" ry="13" fill="#ffffff">
+      <animate attributeName="ry" values="13;13;1.5;13" keyTimes="0;.9;.94;1" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle cx="67.5" cy="67" r="3.2" fill="#1f2937" stroke="none">
+      <animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.9;.94;1" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="92.5" cy="67" r="3.2" fill="#1f2937" stroke="none">
+      <animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.9;.94;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="80" cy="72" rx="5.5" ry="3.5" fill="#0e7490" stroke="none"/>
+    <path d="M74.5 77 H80 V91 H74.5 Z M80 77 H85.5 V91 H80 Z" fill="#ffffff"/>
+    <path d="M43 60 Q80 4 117 60" fill="none" stroke="#1d5bb5" stroke-width="5"/>
+    <rect x="36" y="49" width="13" height="21" rx="6" fill="#1d5bb5"/>
+    <rect x="111" y="49" width="13" height="21" rx="6" fill="#1d5bb5"/>
+  </g>
+</svg>

@@ -16,7 +16,7 @@ builds:
 archives:
   -
     id: aiagent-binaries
-    name_template: "aiaigent-{{ .Os }}_{{ .Arch }}_{{ .Version }}"
+    name_template: "aiagent-{{ .Os }}_{{ .Arch }}_{{ .Version }}"
     files:
       - LICENSE
       - README.md

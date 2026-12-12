@@ -469,7 +469,7 @@ func (e *Encoder) Encode(text string) ([]int, error) {
 		}), "")
 
 		bpe := e.cachedBpe(token)
-		for _, t := range strings.Split(bpe, " ") {
+		for t := range strings.SplitSeq(bpe, " ") {
 			bpeTokens = append(bpeTokens, e.encoder[t])
 		}
 	}
