@@ -34,6 +34,8 @@ func (m *EMail) Report() string {
 	fmt.Fprintf(&b, "Usage             : %s\n", usage(d.Usage))
 	if m.Reply.Processed {
 		fmt.Fprintf(&b, "\n## Draft reply (%s)\n%s\nUsage             : %s\n", m.Reply.Time.Round(time.Millisecond), m.Reply.Text, usage(m.Reply.Usage))
+	} else if m.Decision.Cancel {
+		fmt.Fprint(&b, "Draft reply        : none, drafting the reply failed\n")
 	} else {
 		fmt.Fprint(&b, "Draft reply        : none, the message is not a cancel request\n")
 	}

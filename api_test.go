@@ -189,7 +189,8 @@ func TestDecideRejectsUnusableMessages(t *testing.T) {
 	}{
 		{"empty", "", whatlanggo.Eng, ErrTooShort},
 		{"too short", "cancel?", whatlanggo.Eng, ErrTooShort},
-		{"unknown language", "Please cancel my subscription", 0, ErrUnknownLanguage},
+		{"unknown language", "Please cancel my subscription", -1, ErrUnknownLanguage},
+		{"afrikaans", "Ek wil my intekening kanselleer", whatlanggo.Afr, nil},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -211,5 +212,33 @@ func TestReportOfClosedGate(t *testing.T) {
 	report := m.Report()
 	if m.Ready() || !strings.Contains(report, "Gate              : [closed]") || !strings.Contains(report, "Skipped") {
 		t.Errorf("report of a closed gate:\n%s", report)
+	}
+}
+
+type brokenModel struct{}
+
+var errBroken = errors.New("reply model is down")
+
+func (*brokenModel) Decide(_ context.Context, _ string) (Decision, error) {
+	return Decision{Cancel: true}, nil
+}
+
+func (*brokenModel) Reply(_ context.Context, _, _ string) (Reply, error) {
+	return Reply{}, errBroken
+}
+
+func TestReportOfFailedReplyDraft(t *testing.T) {
+	t.Parallel()
+	m := EMail{Message: "Please cancel my subscription"}
+	m.Local.Lang.Lang = whatlanggo.Eng
+	model := &brokenModel{}
+	if err := m.Decide(t.Context(), model); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.DraftReply(t.Context(), model); !errors.Is(err, errBroken) {
+		t.Fatalf("DraftReply() error = %v, want %v", err, errBroken)
+	}
+	if report := m.Report(); !strings.Contains(report, "Draft reply        : none, drafting the reply failed") {
+		t.Errorf("report of a failed reply draft:\n%s", report)
 	}
 }

@@ -174,7 +174,7 @@ func (m *EMail) Decide(ctx context.Context, d Decider) error {
 	if len(m.Message) < 10 {
 		return ErrTooShort
 	}
-	if m.Local.Lang.Lang < 1 {
+	if m.Local.Lang.Lang < 0 {
 		return ErrUnknownLanguage
 	}
 	decision, err := d.Decide(ctx, m.Message)
