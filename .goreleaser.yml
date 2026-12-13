@@ -5,6 +5,8 @@ builds:
     main: ./cmd/aiagent/main.go
     env:
       - CGO_ENABLED=0
+    ldflags:
+      - -X paepcke.de/aiagent/internal/version.Version={{.Tag}}
     goos:
       - linux
       - freebsd
@@ -16,7 +18,7 @@ builds:
 archives:
   -
     id: aiagent-binaries
-    name_template: "aiaigent-{{ .Os }}_{{ .Arch }}_{{ .Version }}"
+    name_template: "aiagent-{{ .Os }}_{{ .Arch }}_{{ .Version }}"
     files:
       - LICENSE
       - README.md

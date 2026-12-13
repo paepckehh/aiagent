@@ -1,57 +1,52 @@
 package main
 
 import (
+	"context"
+	"errors"
+	"fmt"
 	"io"
 	"os"
+	"time"
 
 	"paepcke.de/aiagent"
-)
-
-const (
-	_app      = "[aiagent]"
-	_err      = " [error]"
-	_exit     = " [exit]"
-	_linefeed = "\n"
-	_space    = " "
+	"paepcke.de/aiagent/internal/version"
 )
 
 func main() {
-	if !isPipe() {
-		errExit("Error:Unable to read from pipe.\nExample: cat message.txt | aiagent ")
+	fmt.Fprintln(os.Stderr, "[aiagent]", version.Version)
+	info, err := os.Stdin.Stat()
+	if err != nil || info.Mode()&os.ModeCharDevice != 0 {
+		fmt.Fprintln(os.Stderr, "[aiagent] pipe an email into stdin, for example: cat example-email1.txt | aiagent")
+		os.Exit(2)
 	}
-	m := aiagent.EMail{
-		Raw: getPipe(),
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
+	defer cancel()
+	if err := run(ctx, os.Stdin, os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "[aiagent]", err)
+		os.Exit(1)
 	}
-	m.Local.TargetLangConfidence = 0.84
-	_ = m.ProcessLocal()
-	if m.Local.AddrRFC && m.Local.AddrMX && m.Local.Lang.Confidence > m.Local.TargetLangConfidence {
-		_ = m.ProcessOpenAI()
-	}
-	out(m.Report())
 }
 
-// out ...
-func out(msg string) {
-	os.Stdout.Write([]byte(msg))
-}
-
-// errExit ...
-func errExit(msg string) {
-	out(_app + _err + _exit + _space + msg + _linefeed)
-	os.Exit(1)
-}
-
-// isPipe ...
-func isPipe() bool {
-	out, _ := os.Stdin.Stat()
-	return out.Mode()&os.ModeCharDevice == 0
-}
-
-// getPipe ...
-func getPipe() string {
-	pipe, err := io.ReadAll(os.Stdin)
+func run(ctx context.Context, in io.Reader, out io.Writer) error {
+	raw, err := io.ReadAll(in)
 	if err != nil {
-		errExit("reading data from pipe")
+		return fmt.Errorf("reading stdin: %w", err)
 	}
-	return string(pipe)
+	models := aiagent.FromEnv()
+	m := aiagent.EMail{Raw: string(raw)}
+	m.Local.TargetLangConfidence = 0.84
+	m.ProcessLocal()
+	var errs []error
+	if m.Ready() {
+		if err := m.Decide(ctx, models.Decision); err != nil {
+			errs = append(errs, err)
+		}
+		if m.Decision.Cancel {
+			if err := m.DraftReply(ctx, models.Reply); err != nil {
+				errs = append(errs, err)
+			}
+		}
+	}
+	fmt.Fprint(out, m.Report())
+	return errors.Join(errs...)
 }
