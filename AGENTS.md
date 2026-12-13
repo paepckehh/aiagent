@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Go module `paepcke.de/aiagent`: a library that filters subscription-cancel emails locally before any paid model call, plus a showcase CLI. Model calls go to OpenRouter or to a self-hosted chat completions endpoint. There is no other rule file; README.md, CONTRIBUTING.md and SECURITY.md are the other project docs.
+Go module `paepcke.de/aiagent`: a library that filters subscription-cancel emails locally before any paid model call, plus a showcase CLI. Model calls go to OpenRouter or to a self-hosted chat completions endpoint. There is no other rule file; README.md, ARCHITECTURE.md, CONTRIBUTING.md and SECURITY.md are the other project docs.
 
 ## Layout
 
@@ -69,3 +69,4 @@ Model stage:
 - **Imports:** aliased to short names where the name would collide, for example `lang` for `whatlanggo`.
 - **Env names:** provider settings use the `AIAGENT_` prefix. The OpenRouter key keeps the name OpenRouter documents.
 - **README:** it must not describe the project's history. Describe what the code does now.
+- **ARCHITECTURE.md:** it describes the code as it is now, with diagrams. Update it together with a change to the pipeline, the gate, the data model or the model client.

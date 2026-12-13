@@ -32,7 +32,8 @@ Run it on <strong>OpenRouter</strong> or on your own <strong>Ollama</strong>.</p
   <a href="#-pick-your-model"><kbd>Pick your model</kbd></a> ·
   <a href="#-quickstart"><kbd>Quickstart</kbd></a> ·
   <a href="#-use-it-as-a-library"><kbd>Library</kbd></a> ·
-  <a href="#-the-gopher-team"><kbd>Gophers</kbd></a>
+  <a href="#-the-gopher-team"><kbd>Gophers</kbd></a> ·
+  <a href="ARCHITECTURE.md"><kbd>Architecture</kbd></a>
 </p>
 
 > [!TIP]
@@ -80,21 +81,8 @@ Set one variable and you are on OpenRouter. Unset it and everything stays on you
 | **Token cost** | billed per token, reported back per call | zero |
 | **Models by default** | Claude Haiku decides, Claude Sonnet writes | `gpt-oss:20b` for both |
 
-```mermaid
-flowchart TD
-    E([Environment]) --> K{OPENROUTER_API_KEY set?}
-    K -- yes --> O[OpenRouter<br/>structured JSON verdict]
-    K -- no --> L{AIAGENT_BASE_URL set?}
-    L -- no --> O1[Ollama<br/>on localhost]
-    L -- yes --> O2[Your own server<br/>oMLX · llama.cpp · vLLM · LM Studio]
-```
-
-| Variable | Purpose | Default |
-|---|---|---|
-| `OPENROUTER_API_KEY` | Switches to OpenRouter when set | unset, local mode |
-| `AIAGENT_BASE_URL` | Base URL of a self-hosted chat completions endpoint | `http://localhost:11434/v1` |
-| `AIAGENT_DECISION_MODEL` | Model that returns the verdict | OpenRouter: `anthropic/claude-haiku-4.5`, local: `gpt-oss:20b` |
-| `AIAGENT_REPLY_MODEL` | Model that drafts the reply | the decision model |
+How the key, the base URL and the two model variables pick the endpoint is shown step by step
+in the [model stage](ARCHITECTURE.md#-model-stage) of the architecture document.
 
 ## ⚡ Quickstart
 
@@ -161,19 +149,16 @@ if mail.Ready() {
 fmt.Println(mail.Decision.Cancel, mail.Decision.Confidence, mail.Decision.Reason)
 ```
 
-Two small interfaces decide where a stage gets its answers. Bring your own model, queue or rules:
-
-```go
-type Decider interface {
-	Decide(ctx context.Context, message string) (aiagent.Decision, error)
-}
-
-type Replier interface {
-	Reply(ctx context.Context, message, language string) (aiagent.Reply, error)
-}
-```
+Two small interfaces decide where a stage gets its answers: `Decider` for the verdict and
+`Replier` for the draft. Bring your own model, queue or rules. Both are described with their
+wiring in the [extension points](ARCHITECTURE.md#-extension-points).
 
 `aiagent.NewModel(baseURL, modelID, apiKey)` returns a model that implements both for any chat completions endpoint.
+
+## 🏗️ Architecture
+
+The pipeline, the gate, the data model and the wire format are documented with diagrams in
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## 🐹 The gopher team
 
