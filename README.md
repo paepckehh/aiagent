@@ -13,6 +13,14 @@
   <a href="https://goreportcard.com/report/paepcke.de/aiagent"><img src="https://goreportcard.com/badge/paepcke.de/aiagent" alt="Go Report Card"></a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/established-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/established-light.svg">
+    <img src="assets/established-light.svg" alt="aiagent: established in 2023, 3+ years and 49 tagged releases of continuous development" width="100%">
+  </picture>
+</p>
+
 <h1 align="center">aiagent</h1>
 <p align="center"><strong>Clean mail first. Ask the model second.</strong><br>
 An inbound email is checked, scrubbed and judged on your own machine before any model is called,

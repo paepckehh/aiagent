@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-labelledby="title desc">
+  <title id="title">aiagent: established in 2023, 3+ years and 49 tagged releases of continuous development</title>
+  <desc id="desc">A wide light banner with a 2023 badge, a timeline from 2023 to 2026, release markers, and badges for 3+ years, 49 releases, and continuous development.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef4ff"/>
+    </linearGradient>
+    <linearGradient id="year" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#6366f1" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#2563eb" opacity="0.10"/>
+    </pattern>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="188" rx="22" fill="url(#bg)" stroke="#c7dbfe"/>
+  <rect x="1" y="1" width="1198" height="188" rx="22" fill="url(#dots)"/>
+
+  <circle cx="168" cy="95" r="96" fill="url(#halo)"/>
+  <circle cx="168" cy="95" r="66" fill="none" stroke="#c7dbfe" stroke-width="1.5"/>
+  <circle cx="168" cy="95" r="55" fill="none" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M 168 29 A 66 66 0 0 1 234 95" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 102 95 A 66 66 0 0 0 168 161" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+
+  <g font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">
+    <text x="168" y="90" fill="url(#year)" font-size="38" font-weight="800" letter-spacing="1">2023</text>
+    <text x="168" y="112" fill="#64748b" font-size="9.5" font-weight="800" letter-spacing="3.2">ESTABLISHED</text>
+  </g>
+
+  <line x1="292" y1="34" x2="292" y2="156" stroke="#c7dbfe"/>
+
+  <g font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="330" y="41" fill="#2563eb" font-size="11" font-weight="800" letter-spacing="3">A LONG-RUNNING EMAIL-AI PROJECT</text>
+    <text x="330" y="73" fill="#0f172a" font-size="26" font-weight="800" letter-spacing="0.2">Continuously developed since 2023</text>
+    <text x="330" y="95" fill="#475569" font-size="12" font-weight="600">Local preflight and privacy scrubbing before any model call, maintained release after release.</text>
+  </g>
+
+  <g font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="1.4">
+    <rect x="330" y="106" width="96" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="378" y="123" fill="#1d4ed8" text-anchor="middle">3+ YEARS</text>
+    <rect x="434" y="106" width="106" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="487" y="123" fill="#1d4ed8" text-anchor="middle">49 RELEASES</text>
+    <rect x="548" y="106" width="214" height="26" rx="13" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="655" y="123" fill="#6d28d9" text-anchor="middle">CONTINUOUS DEVELOPMENT</text>
+  </g>
+
+  <line x1="330" y1="158" x2="1150" y2="158" stroke="#bfdbfe" stroke-width="10" stroke-dasharray="1.5 28" opacity="0.8"/>
+  <line x1="330" y1="158" x2="1150" y2="158" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <g fill="#6366f1">
+    <circle cx="330" cy="158" r="4.5"/>
+    <circle cx="467" cy="158" r="3" opacity="0.6"/>
+    <circle cx="603" cy="158" r="4"/>
+    <circle cx="740" cy="158" r="3" opacity="0.6"/>
+    <circle cx="876" cy="158" r="4"/>
+    <circle cx="1013" cy="158" r="3" opacity="0.6"/>
+    <circle cx="1150" cy="158" r="6.5" filter="url(#glow)"/>
+  </g>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">
+    <text x="330" y="181">2023</text>
+    <text x="603" y="181">2024</text>
+    <text x="876" y="181">2025</text>
+    <text x="1150" y="181">2026</text>
+  </g>
+  <text x="1150" y="140" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="2.4" fill="#7c3aed" text-anchor="middle">TODAY</text>
+</svg>
