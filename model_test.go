@@ -77,6 +77,17 @@ func TestModelDecide(t *testing.T) {
 	}
 }
 
+func TestModelReplyErrors(t *testing.T) {
+	t.Parallel()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadGateway)
+	}))
+	defer server.Close()
+	if _, err := NewModel(server.URL, "m", "").Reply(t.Context(), "Please cancel", "German"); err == nil {
+		t.Error("Reply() error = nil, want the endpoint error")
+	}
+}
+
 func TestModelRequest(t *testing.T) {
 	t.Parallel()
 	server, got, gotAuth := testServer(t, http.StatusOK, completion(`{"cancel": false, "confidence": 0.1, "reason": "spam"}`))

@@ -9,9 +9,11 @@ import (
 	"time"
 
 	"paepcke.de/aiagent"
+	"paepcke.de/aiagent/internal/version"
 )
 
 func main() {
+	fmt.Fprintln(os.Stderr, "[aiagent]", version.Version)
 	info, err := os.Stdin.Stat()
 	if err != nil || info.Mode()&os.ModeCharDevice != 0 {
 		fmt.Fprintln(os.Stderr, "[aiagent] pipe an email into stdin, for example: cat example-email1.txt | aiagent")

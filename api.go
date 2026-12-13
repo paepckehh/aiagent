@@ -189,6 +189,9 @@ func (m *EMail) Decide(ctx context.Context, d Decider) error {
 
 func (m *EMail) DraftReply(ctx context.Context, r Replier) error {
 	t0 := time.Now()
+	if m.Local.Lang.Lang < 0 {
+		return ErrUnknownLanguage
+	}
 	reply, err := r.Reply(ctx, m.Message, lang.Langs[m.Local.Lang.Lang])
 	if err != nil {
 		return err

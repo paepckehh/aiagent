@@ -1,21 +1,36 @@
-.PHONY: all build test vet lint fmt run
+PROJECT=$(shell basename $(CURDIR))
+VERSION ?= $(shell git describe --tags --abbrev=0 2>/dev/null || echo v0.0.0-dev)
+LDFLAGS := -X paepcke.de/$(PROJECT)/internal/version.Version=$(VERSION)
 
-all: build test vet
+.PHONY: all info build update push deps test vet run
+
+all: info
+
+info: 
+	echo "$(PROJECT) $(VERSION)"
 
 build:
-	CGO_ENABLED=0 go build ./...
+	touch $(PROJECT) && rm $(PROJECT)
+	go build -ldflags "$(LDFLAGS)" -o ./${PROJECT} ./cmd/$(PROJECT)
 
+update: 
+	git pull
+	git pull --tags 
+
+push: update
+	git push 
+	git push --tags
+
+deps:
+	rm -rf go.mod go.sum
+	go mod init paepcke.de/$(PROJECT)
+	go mod tidy -v
+	git config core.fileMode false
 test:
 	CGO_ENABLED=0 go test ./...
 
 vet:
 	CGO_ENABLED=0 go vet ./...
 
-lint: vet
-	CGO_ENABLED=0 staticcheck ./...
-
-fmt:
-	gofmt -w -s .
-
 run:
-	CGO_ENABLED=0 go run ./cmd/aiagent < example-email1.txt
+	CGO_ENABLED=0 go run -ldflags "$(LDFLAGS)" ./cmd/aiagent < example-email1.txt

@@ -13,7 +13,11 @@ func (m *EMail) Report() string {
 	l := &m.Local
 	fmt.Fprintf(&b, "# AI MESSAGE ANALYSIS REPORT\n\n## Inbound message\n%s\n\n", m.Raw)
 	fmt.Fprintf(&b, "## Local preflight (%s)\n", l.Time.Round(time.Millisecond))
-	fmt.Fprintf(&b, "Language          : %s %.0f%%\n", whatlanggo.Langs[l.Lang.Lang], l.Lang.Confidence*100)
+	name := "unknown"
+	if l.Lang.Lang >= 0 {
+		name = whatlanggo.Langs[l.Lang.Lang]
+	}
+	fmt.Fprintf(&b, "Language          : %s %.0f%%\n", name, l.Lang.Confidence*100)
 	fmt.Fprintf(&b, "Sender            : %s\n", l.Addr.String())
 	fmt.Fprintf(&b, "Address valid     : %s\n", flag(l.AddrRFC))
 	fmt.Fprintf(&b, "Domain has MX     : %s\n", flag(l.AddrMX))

@@ -215,6 +215,31 @@ func TestReportOfClosedGate(t *testing.T) {
 	}
 }
 
+func TestDraftReplyRejectsUnknownLanguage(t *testing.T) {
+	t.Parallel()
+	model := &fakeModel{}
+	m := EMail{Message: "Please cancel my subscription"}
+	m.Local.Lang.Lang = -1
+	if err := m.DraftReply(t.Context(), model); !errors.Is(err, ErrUnknownLanguage) {
+		t.Errorf("DraftReply() error = %v, want %v", err, ErrUnknownLanguage)
+	}
+	if model.lang != "" || m.Reply.Processed {
+		t.Errorf("the model was asked to reply in an unknown language, reply = %+v", m.Reply)
+	}
+}
+
+func TestReportOfUnknownLanguage(t *testing.T) {
+	t.Parallel()
+	m := EMail{Raw: "1234567890"}
+	m.ProcessLocal()
+	if m.Local.Lang.Lang >= 0 {
+		t.Fatalf("language = %d, want an unknown language", m.Local.Lang.Lang)
+	}
+	if report := m.Report(); !strings.Contains(report, "Language          : unknown 0%") {
+		t.Errorf("report of an unknown language:\n%s", report)
+	}
+}
+
 type brokenModel struct{}
 
 var errBroken = errors.New("reply model is down")
