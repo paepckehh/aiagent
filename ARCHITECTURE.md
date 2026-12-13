@@ -48,6 +48,7 @@ one wire format for every model endpoint. <a href="README.md">Back to the README
 | **Wire format** | OpenAI-style `/chat/completions` for cloud and local | OpenRouter, Ollama and friends speak it without a vendor SDK |
 | **Errors** | returned, never stored in the result structs | the caller decides how to react, `Processed` stays `false` |
 | **Build** | `CGO_ENABLED=0`, standard library `net/http` | static binaries for every release target |
+| **Toolchain** | Go 1.27.5, required in `go.mod` | carries the standard library fixes for the network and JSON paths |
 
 ## 🗺️ System context
 
@@ -112,7 +113,7 @@ flowchart TB
     API --> MOD
     API --> REP
     API --> GPT["gpt3encoder<br/>token estimate"]
-    API --> D3["whatlanggo · misspell<br/>go-emailaddress · xurls · dnscache"]
+    API --> D3["whatlanggo · misspell<br/>xurls · x/net/publicsuffix · dnscache"]
     MOD --> HTTP["net/http<br/>encoding/json"]
 ```
 
@@ -122,9 +123,13 @@ Each third-party dependency answers one question of the preflight:
 |---|---|
 | `whatlanggo` | which language is the body written in, and how sure is the detector |
 | `misspell` | which common English typos does the body contain |
-| `go-emailaddress` | which email addresses are in the header and the body |
+| `golang.org/x/net/publicsuffix` | which found address has a public suffix |
 | `xurls` | which URLs are in the body |
 | `dnscache` | does the sender domain have a mail server |
+
+Address matching itself needs no library. A regular expression in `api.go` finds the
+candidates, and only an address whose domain ends in a public suffix is kept. The suffix list
+comes from `x/net`, so every dependency update refreshes it.
 
 ## 🔄 Request lifecycle
 
@@ -622,6 +627,7 @@ flowchart LR
 | **Startup** | the CLI prints the version to stderr on every start |
 | **Targets** | linux, freebsd, darwin and windows on amd64 and arm64 |
 | **Trigger** | a pushed `v*` tag starts the goreleaser workflow |
+| **Updates** | Dependabot opens daily pull requests for Go modules and for the GitHub Actions |
 
 ## 📐 Design decisions
 
@@ -634,6 +640,8 @@ flowchart LR
 | parse JSON leniently | reject anything but a bare JSON object | self-hosted servers often add text around the JSON or ignore the schema |
 | embed the customer list | read a file at runtime | one static binary, at the price of a rebuild per change |
 | no vendor SDK | an OpenAI or OpenRouter client | the standard library covers the whole request |
+| standard library for address matching | a third-party address finder | one dependency less to follow, and the public suffix list is no longer frozen at a 2018 copy |
+| `whatlanggo` for language detection | `lingua-go` or `langdetect` | the detector has no dependency and no known vulnerability, and both alternatives stopped releasing before 2025 |
 
 ## 📄 License
 

@@ -13,10 +13,10 @@ jobs:
       CGO_ENABLED: 0
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: go build ./...
       - run: go vet ./...
       - run: go test ./...

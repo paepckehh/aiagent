@@ -10,6 +10,7 @@ Go module `paepcke.de/aiagent`: a library that filters subscription-cancel email
 - `cmd/aiagent/`: the showcase CLI. `test.sh` there is the maintainer's personal harness with hardcoded proxy and key file paths.
 - `gpt3encoder/`: a local copy of `samber/go-gpt-3-encoder` (BPE tokenizer). Its README and LICENSE belong to the upstream project. The library uses it only to estimate token counts.
 - `mandant.db`: the customer allowlist, embedded with `go:embed`.
+- `golang.org/x/net/publicsuffix`: the only package used from `x/net`. Address matching is a regular expression in `api.go`; a found address counts only when its domain ends in a public suffix.
 - `example-email{1..8}.txt`: sample inputs. They are also test fixtures.
 - `assets/`: `hero.svg`, the gopher mascots and the logo. `hero.svg` inlines the logo as a data URI.
 - `.summary.txt`: a stale line-count snapshot. Do not treat it as documentation.

@@ -5,6 +5,7 @@ import (
 	"context"
 	_ "embed"
 	"errors"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -13,7 +14,7 @@ import (
 
 	lang "github.com/abadojack/whatlanggo"
 	spell "github.com/golangci/misspell"
-	addr "github.com/mcnijman/go-emailaddress"
+	"golang.org/x/net/publicsuffix"
 	"mvdan.cc/xurls/v2"
 
 	"paepcke.de/aiagent/gpt3encoder"
@@ -30,6 +31,7 @@ var (
 
 var (
 	urls      = xurls.Relaxed()
+	addresses = regexp.MustCompile(`(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,24}`)
 	tokenizer = sync.OnceValue(func() *gpt3encoder.Encoder {
 		encoder, err := gpt3encoder.NewEncoder()
 		if err != nil {
@@ -50,10 +52,22 @@ type Privacy struct {
 	URLs   []string
 }
 
+type Address struct {
+	LocalPart string
+	Domain    string
+}
+
+func (a Address) String() string {
+	if a.LocalPart == "" || a.Domain == "" {
+		return ""
+	}
+	return a.LocalPart + "@" + a.Domain
+}
+
 type Local struct {
 	Lang                 lang.Info
 	TargetLangConfidence float64
-	Addr                 addr.EmailAddress
+	Addr                 Address
 	AddrRFC              bool
 	AddrMX               bool
 	AddrDB               bool
@@ -128,20 +142,30 @@ func (m *EMail) SpellFix() {
 
 func (m *EMail) SetAddr() {
 	header, _, _ := strings.Cut(m.Raw, "\n")
-	emails := addr.FindWithIcannSuffix([]byte(header), false)
-	if len(emails) < 1 {
+	if len(addresses.FindAllString(header, -1)) < 1 {
 		return
 	}
 	m.Local.AddrRFC = true
-	m.Local.Addr = *emails[0]
+	m.Local.Addr = findAddresses(header)[0]
 	if _, err := dnscache.LookupMX(m.Local.Addr.Domain); err == nil {
 		m.Local.AddrMX = true
 	}
 	m.Local.AddrDB = slices.Contains(strings.Fields(customers), m.Local.Addr.String())
 }
 
+func findAddresses(text string) []Address {
+	var found []Address
+	for _, candidate := range addresses.FindAllString(text, -1) {
+		localPart, domain, _ := strings.Cut(candidate, "@")
+		if _, icann := publicsuffix.PublicSuffix(strings.ToLower(domain)); icann {
+			found = append(found, Address{localPart, domain})
+		}
+	}
+	return found
+}
+
 func (m *EMail) RemoveEMails() {
-	for _, found := range addr.FindWithIcannSuffix([]byte(m.Message), false) {
+	for _, found := range findAddresses(m.Message) {
 		m.Privacy.Emails = append(m.Privacy.Emails, found.String())
 		m.Message = strings.ReplaceAll(m.Message, found.String(), "")
 	}

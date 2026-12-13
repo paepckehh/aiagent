@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -109,6 +110,27 @@ func TestSetAddrMatchesWholeCustomerLines(t *testing.T) {
 		m.ProcessLocal()
 		if m.Local.AddrDB != test.known {
 			t.Errorf("sender %q known customer = %v, want %v", test.sender, m.Local.AddrDB, test.known)
+		}
+	}
+}
+
+func TestFindAddresses(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		name string
+		text string
+		want []string
+	}{
+		{"several, case kept", "Jane@Gmail.com\n\nWrite to john.doe@gmail.com", []string{"Jane@Gmail.com", "john.doe@gmail.com"}},
+		{"no public suffix", "jane@mail.localhost", nil},
+		{"none", "From: Jane\n\nCancel it", nil},
+	} {
+		var got []string
+		for _, address := range findAddresses(test.text) {
+			got = append(got, address.String())
+		}
+		if !slices.Equal(got, test.want) {
+			t.Errorf("%s: addresses = %v, want %v", test.name, got, test.want)
 		}
 	}
 }
